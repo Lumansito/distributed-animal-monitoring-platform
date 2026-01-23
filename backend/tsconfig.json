@@ -3,11 +3,14 @@
   "compilerOptions": {
     // File Layout
     "outDir": "./dist",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "ESNext",
+    "module": "NodeNext",
     "target": "es2024",
-    "moduleResolution": "node",
+    "moduleResolution": "NodeNext",
     "types": [
       "node"
     ],
