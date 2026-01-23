@@ -42,6 +42,13 @@
   "exclude": [
     "node_modules",
     "generated",
-    "prisma.config.ts"
+    "prisma.config.ts",
+    "dist"
+  ]
+
+  ,
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx"
   ]
 }
