@@ -4,6 +4,7 @@ import service from './lectura.service.js';
 const createLectura = async (req: Request, res: Response) => {
   try {
     const dto = req.body;
+    dto.concentradorId = req.concentradorId;
     const created = await service.createLectura(dto);
     return res.status(201).json(created);
   } catch (err: any) {

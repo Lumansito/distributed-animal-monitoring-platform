@@ -79,7 +79,7 @@ model Concentrador {
   nombre    String
   estado    String
   ubicacion String
-  apiKey    String
+  apiKey    String @unique
 
   lecturas Lectura[]
 }
