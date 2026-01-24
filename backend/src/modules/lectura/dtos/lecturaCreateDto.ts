@@ -4,4 +4,5 @@ export interface CreateLecturaDTO {
   asignacionId?: string;
   fechaHoraLectura?: string;
   contenido: contenidoLectura;
+  concentradorId: string;
 }

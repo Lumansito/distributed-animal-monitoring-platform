@@ -1,12 +1,15 @@
 import { type Request, type Response } from 'express';
 import service from './lectura.service.js';
+import { type CreateLecturaDTO } from './dtos/lecturaCreateDto.js';
 
 const createLectura = async (req: Request, res: Response) => {
   try {
-    const dto = req.body;
-    dto.concentradorId = req.concentradorId;
-    const created = await service.createLectura(dto);
-    return res.status(201).json(created);
+    const dto: CreateLecturaDTO[] = req.body;
+    dto.forEach((lectura) => {
+      lectura.concentradorId = req.concentradorId!;
+    });
+    await service.createLecturas(dto);
+    return res.status(201).json({ message: 'Lecturas created successfully' });
   } catch (err: any) {
     return res.status(400).json({ error: err.message || 'Invalid request' });
   }
