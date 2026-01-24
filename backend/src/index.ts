@@ -1,8 +1,11 @@
 import "dotenv/config";
 import app from "./app.js";
+import { setupSwagger } from "./config/swagger.js";
 
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
+
+setupSwagger(app);

@@ -5,6 +5,7 @@ const createLectura = async (data: CreateLecturaDTO) => {
   const payload: any = {
     asignacionId: data.asignacionId,
     contenido: data.contenido,
+    concentradorId: data.concentradorId,
   };
 
   if (data.fechaHoraLectura) {

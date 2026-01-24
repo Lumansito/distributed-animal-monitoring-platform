@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import "./index.routes.js";
+import { errorHandler } from './middlewares/errorHandler.middleware.js';
 
 const app = express();
 
@@ -17,6 +19,8 @@ app.get("/health", (req, res) => {
 });
 
 // Register application routes
-import "./index.routes.js";
+
+
+app.use(errorHandler);
 
 export default app;
