@@ -1,14 +1,19 @@
-import express from 'express';
-import lecturaRoutes from './modules/lectura/lectura.routes.js';
+import express from "express";
+import cors from "cors";
 
 const app = express();
 
+const corsEnv = process.env.FRONTEND_URL || "http://localhost:5173";
+app.use(cors({ origin: corsEnv, credentials: true }));
+
 app.use(express.json());
 
-app.get('/', (req, res) => {
-  res.send('Hello World!');
+app.get("/", (req, res) => {
+  res.send("Hello World!");
 });
 
-app.use('/lecturas', lecturaRoutes);
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
+});
 
 export default app;
