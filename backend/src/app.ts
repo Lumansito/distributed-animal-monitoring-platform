@@ -16,4 +16,7 @@ app.get("/health", (req, res) => {
   res.status(200).send("OK");
 });
 
+// Register application routes
+import "./index.routes.js";
+
 export default app;

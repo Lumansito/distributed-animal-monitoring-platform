@@ -1,39 +1,51 @@
-import React, { useState } from "react";
-import axios from "axios";
+import React from "react";
+import { Routes, Route, Link, Navigate } from "react-router-dom";
+import Home from "./pages/Home";
 
-const BACKEND = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
+function HealthPage() {
+  // simple health check button — keep minimal
+  const [status, setStatus] = React.useState(null);
+  const BACKEND = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
 
-export default function App() {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  const fetchHealth = async () => {
-    setLoading(true);
+  const check = async () => {
     try {
-      const res = await axios.get(`${BACKEND}/health`);
-      setData(res.data);
+      const res = await fetch(`${BACKEND}/health`);
+      const text = await res.text();
+      setStatus(`${res.status} - ${text}`);
     } catch (err) {
-      setData({ error: err.message });
-    } finally {
-      setLoading(false);
+      setStatus(err?.message || "Error");
     }
   };
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">
-        Frontend — Vite + React + Tailwind
-      </h1>
+      <h2 className="text-xl font-semibold mb-4">Health</h2>
       <button
         className="bg-blue-600 text-white px-4 py-2 rounded"
-        onClick={fetchHealth}
-        disabled={loading}
+        onClick={check}
       >
-        {loading ? "Cargando..." : "Comprobar backend"}
+        Check backend
       </button>
-      <pre className="mt-4 bg-gray-100 p-4 rounded">
-        {data ? JSON.stringify(data, null, 2) : "Sin datos"}
-      </pre>
+      <div className="mt-3">{status}</div>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <nav className="p-4 border-b">
+        <Link to="/" className="mr-4">
+          Home
+        </Link>
+        <Link to="/health">Health</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/health" element={<HealthPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </div>
   );
 }
