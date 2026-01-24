@@ -7,43 +7,40 @@ datasource db {
 }
 
 model Usuario {
-  id            String   @id @default(uuid())
-  email         String   @unique
+  id            String          @id @default(uuid())
+  email         String          @unique
   passwordHash  String
   rol           String
-  creadoEn      DateTime @default(now())
-  actualizadoEn DateTime @updatedAt
-
+  creadoEn      DateTime        @default(now())
+  actualizadoEn DateTime        @updatedAt
   refreshTokens TokenRefresco[]
 }
 
 model TokenRefresco {
   id        String   @id @default(uuid())
   usuarioId String
-  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
   tokenHash String
   expiresAt DateTime
   revocado  Boolean  @default(false)
   creadoEn  DateTime @default(now())
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 
   @@index([usuarioId])
 }
 
 model Animal {
-  id            String   @id @default(uuid())
+  id            String       @id @default(uuid())
   raza          String?
-  creadoEn      DateTime @default(now())
-  actualizadoEn DateTime @updatedAt
-
-  asignaciones AnimalNodo[]
+  creadoEn      DateTime     @default(now())
+  actualizadoEn DateTime     @updatedAt
+  asignaciones  AnimalNodo[]
 }
 
 model Nodo {
-  id       String   @id @default(uuid())
-  estado   String
-  creadoEn DateTime @default(now())
-
+  id            String       @id @default(uuid())
   actualizadoEn DateTime     @updatedAt
+  creadoEn      DateTime     @default(now())
+  estado        String
   asignaciones  AnimalNodo[]
 }
 
@@ -51,11 +48,11 @@ model AnimalNodo {
   id                 String    @id @default(uuid())
   animalId           String
   nodoId             String
+  fechaAsignacion    DateTime  @default(now())
+  fechaDesasignacion DateTime?
   animal             Animal    @relation(fields: [animalId], references: [id])
   nodo               Nodo      @relation(fields: [nodoId], references: [id])
-  fechaAsignacion    DateTime  @default(now())
   lecturas           Lectura[]
-  fechaDesasignacion DateTime?
 
   @@index([animalId])
   @@index([nodoId])
@@ -67,19 +64,18 @@ model Lectura {
   fechaHoraLectura DateTime     @default(now())
   contenido        Json
   concentradorId   String
-  concentrador     Concentrador @relation(fields: [concentradorId], references: [id])
   asignacion       AnimalNodo   @relation(fields: [asignacionId], references: [id])
+  concentrador     Concentrador @relation(fields: [concentradorId], references: [id])
 
   @@unique([asignacionId, fechaHoraLectura])
   @@index([fechaHoraLectura])
 }
 
 model Concentrador {
-  id        String @id @default(uuid())
+  id        String    @id @default(uuid())
   nombre    String
   estado    String
   ubicacion String
-  apiKey    String @unique
-
-  lecturas Lectura[]
+  apiKey    String    @unique
+  lecturas  Lectura[]
 }
