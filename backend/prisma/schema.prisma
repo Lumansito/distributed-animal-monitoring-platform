@@ -7,11 +7,11 @@ datasource db {
 }
 
 model Usuario {
-  id           String   @id @default(uuid())
-  email        String   @unique
-  passwordHash String
-  rol         String
-  creadoEn     DateTime @default(now())
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String
+  rol           String
+  creadoEn      DateTime @default(now())
   actualizadoEn DateTime @updatedAt
 
   refreshTokens TokenRefresco[]
@@ -30,21 +30,21 @@ model TokenRefresco {
 }
 
 model Animal {
-  id        String   @id @default(uuid())
-  raza      String?
-  creadoEn  DateTime @default(now())
+  id            String   @id @default(uuid())
+  raza          String?
+  creadoEn      DateTime @default(now())
   actualizadoEn DateTime @updatedAt
 
   asignaciones AnimalNodo[]
 }
 
 model Nodo {
-  id        String   @id @default(uuid())
-  estado    String
-  creadoEn  DateTime @default(now())
+  id       String   @id @default(uuid())
+  estado   String
+  creadoEn DateTime @default(now())
 
   actualizadoEn DateTime     @updatedAt
-  asignaciones AnimalNodo[]
+  asignaciones  AnimalNodo[]
 }
 
 model AnimalNodo {
@@ -62,13 +62,24 @@ model AnimalNodo {
 }
 
 model Lectura {
-  id               String   @id @default(uuid())
+  id               String       @id @default(uuid())
   asignacionId     String
-  fechaHoraLectura DateTime @default(now())
+  fechaHoraLectura DateTime     @default(now())
   contenido        Json
-
-  asignacion AnimalNodo @relation(fields: [asignacionId], references: [id])
+  concentradorId   String
+  concentrador     Concentrador @relation(fields: [concentradorId], references: [id])
+  asignacion       AnimalNodo   @relation(fields: [asignacionId], references: [id])
 
   @@unique([asignacionId, fechaHoraLectura])
   @@index([fechaHoraLectura])
+}
+
+model Concentrador {
+  id        String @id @default(uuid())
+  nombre    String
+  estado    String
+  ubicacion String
+  apiKey    String
+
+  lecturas Lectura[]
 }
