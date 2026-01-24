@@ -1,5 +1,5 @@
-import prisma from '@/config/prismaClient.js';
-import { type CreateLecturaDTO } from './dtos/lecturaCreateDto.js';
+import prisma from "@/config/prismaClient.js";
+import { type CreateLecturaDTO } from "./dtos/lecturaCreateDto.js";
 
 const createLectura = async (data: CreateLecturaDTO) => {
   const payload: any = {
@@ -15,7 +15,7 @@ const createLectura = async (data: CreateLecturaDTO) => {
 };
 
 const getAllLecturas = async () => {
-  return prisma.lectura.findMany({ orderBy: { fechaHoraLectura: 'desc' } });
+  return prisma.lectura.findMany({ orderBy: { fechaHoraLectura: "desc" } });
 };
 
 export default {

@@ -1,5 +1,7 @@
+import type { contenidoLectura } from "../../../types/index.js";
 export interface CreateLecturaDTO {
-  asignacionId: string;
-  fechaHoraLectura?: string; 
-  contenido: any;
+  nodoId: string;
+  asignacionId?: string;
+  fechaHoraLectura?: string;
+  contenido: contenidoLectura;
 }
