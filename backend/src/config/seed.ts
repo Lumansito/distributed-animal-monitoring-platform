@@ -40,7 +40,7 @@ async function main() {
         nombre: `Concentrador ${i}`,
         estado: "active",
         ubicacion: `Ubicacion ${i}`,
-        apiKey: `APIKEY-${i}-${Date.now()}`,
+        apiKey: i === 1 ? "123456" : `APIKEY-${i}-${Date.now()}`,
       },
     });
     concentradores.push(c);
