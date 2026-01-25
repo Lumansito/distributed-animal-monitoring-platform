@@ -24,10 +24,13 @@ async function main() {
   // Create nodos (schema has `estado`)
   const nodos = [] as any[];
   for (let i = 1; i <= 10; i++) {
+    const data: any = {
+      estado: i % 2 === 0 ? "online" : "offline",
+    };
+    if (i === 1) data.id = "0a2ee796-c97c-4653-897c-2f58d221ff77";
+
     const n = await prisma.nodo.create({
-      data: {
-        estado: i % 2 === 0 ? "online" : "offline",
-      },
+      data,
     });
     nodos.push(n);
   }
